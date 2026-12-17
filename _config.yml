@@ -1,0 +1,10 @@
+title: Jojo Miao
+url: "https://jojomiao0911.github.io"
+github_url: "https://github.com/jojomiao0911"
+permalink: /notes/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: note

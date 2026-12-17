@@ -1,34 +1,38 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jojo Miao</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: #f8f6ee;
-      color: #173e34;
-      font: 1.125rem system-ui, sans-serif;
-    }
-    main { padding: 2rem; }
-    h1 {
-      margin: 0 0 1.5rem;
-      font: normal clamp(3rem, 12vw, 8rem)/1 Georgia, serif;
-      letter-spacing: -.055em;
-    }
-    a { color: inherit; text-underline-offset: .3em; }
-    a:hover, a:focus-visible { color: #a33715; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Jojo Miao</h1>
-    <a href="https://github.com/jojomiao0911">GitHub <span aria-hidden="true">↗</span></a>
-  </main>
-</body>
-</html>
+---
+layout: default
+description: Jojo Miao’s personal homepage, with a collection of historical Swiss prints and notes.
+---
+<section class="intro" id="about" aria-labelledby="name">
+  <div class="wrap intro-inner">
+    <div class="intro-copy">
+      <p class="eyebrow">Personal homepage</p>
+      <h1 id="name">Jojo <em>Miao</em></h1>
+      <p class="welcome">Welcome! This corner of the web is home to a small print gallery and a notebook. You can also find me on GitHub.</p>
+      <a class="button" href="{{ site.github_url }}">My GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="cover">
+      <img src="{{ '/assets/images/wengen.jpg' | relative_url }}" width="764" height="1024" alt="Wooden chalets above a green valley framed by cliffs and snowy peaks.">
+      <figcaption><a href="https://www.loc.gov/pictures/item/2001701216/">View from Wengen <span aria-hidden="true">↗</span></a><span>c. 1890–1900</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="gallery" class="wrap section" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">The print gallery</h2>
+  <p class="section-intro">Switzerland in early colour. These photochrom prints come from the Library of Congress collection, circa 1890–1900.</p>
+  <div class="gallery">
+    {% for print in site.data.prints %}
+    <figure class="print">
+      <a class="print-image" href="{{ print.source }}" aria-label="View {{ print.title }} at the Library of Congress"><img src="{{ '/assets/images/' | append: print.image | relative_url }}" alt="{{ print.alt }}" loading="lazy"></a>
+      <figcaption><h3><a href="{{ print.source }}">{{ print.title }} <span aria-hidden="true">↗</span></a></h3><p>{{ print.caption }}</p></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+<section id="notes" class="notes-band" aria-labelledby="notes-title">
+  <div class="wrap notes-inner">
+    <h2 id="notes-title">Notebook</h2>
+    <div class="notes-list">{% for post in site.posts %}
+      <a class="note-link" href="{{ post.url | relative_url }}"><div><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div><span aria-hidden="true">→</span></a>
+    {% endfor %}</div>
+  </div>
+</section>
