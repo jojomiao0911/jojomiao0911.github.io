@@ -5,21 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/theme/bootstrap.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/theme/hux-blog.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Jojo Miao, home">jm<span>.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="{{ '/#about' | relative_url }}">About</a>
-        <a href="{{ '/#gallery' | relative_url }}">Gallery</a>
-        <a href="{{ '/#notes' | relative_url }}">Notes</a>
-      </nav>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-custom" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <ul class="nav">
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        <li><a href="{{ '/#gallery' | relative_url }}">Gallery</a></li>
+        <li><a href="{{ '/#notes' | relative_url }}">Notes</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="intro-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+          <div class="{% if page.title %}post-heading{% else %}site-heading{% endif %}">
+            <h1>{{ page.title | default: site.title | escape }}</h1>
+            <span class="subheading">{{ page.subtitle | default: page.description | escape }}</span>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
-  <main id="main">{{ content }}</main>
-  <footer><div class="wrap footer-inner"><span>Jojo Miao</span><a href="{{ site.github_url }}">GitHub ↗</a></div></footer>
+  <main id="main" class="container">{{ content }}</main>
+  <footer><p class="copyright">{{ site.title }} · <a href="{{ site.github_url }}">GitHub</a></p></footer>
 </body>
 </html>

@@ -1,38 +1,45 @@
 ---
 layout: default
-description: Jojo Miao’s personal homepage, with a collection of historical Swiss prints and notes.
+description: Jojo Miao’s personal homepage, with a collection of Swiss prints and notes.
+subtitle: Prints and notes
 ---
-<section class="intro" id="about" aria-labelledby="name">
-  <div class="wrap intro-inner">
-    <div class="intro-copy">
-      <p class="eyebrow">Personal homepage</p>
-      <h1 id="name">Jojo <em>Miao</em></h1>
-      <p class="welcome">Welcome! This corner of the web is home to a small print gallery and a notebook. You can also find me on GitHub.</p>
-      <a class="button" href="{{ site.github_url }}">My GitHub <span aria-hidden="true">↗</span></a>
+<div class="row">
+  <div class="col-lg-8 col-lg-offset-1 col-md-8 col-md-offset-1 postlist-container">
+    <div class="post-container">
+      <p>Hi, I’m <strong>Jojo Miao</strong>. Welcome to my homepage! Below you’ll find my notebook and a small gallery of historical Swiss prints.</p>
     </div>
-    <figure class="cover">
-      <img src="{{ '/assets/images/wengen.jpg' | relative_url }}" width="764" height="1024" alt="Wooden chalets above a green valley framed by cliffs and snowy peaks.">
-      <figcaption><a href="https://www.loc.gov/pictures/item/2001701216/">View from Wengen <span aria-hidden="true">↗</span></a><span>c. 1890–1900</span></figcaption>
-    </figure>
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notebook</h2>
+      {% for post in site.posts %}
+      <article class="post-preview">
+        <a href="{{ post.url | relative_url }}">
+          <h3 class="post-title">{{ post.title }}</h3>
+          <p class="post-subtitle">{{ post.description }}</p>
+        </a>
+      </article>
+      <hr>
+      {% endfor %}
+    </section>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">The print gallery</h2>
+      <p>Three views of Switzerland from around 1890–1900. The banner shows <a href="https://www.loc.gov/pictures/item/2001701216/">the valley below Wengen</a>. The two prints below are from the same Library of Congress collection.</p>
+      <div class="print-grid">
+        {% for print in site.data.prints %}
+        <figure>
+          <a href="{{ print.source }}"><img src="{{ '/assets/images/' | append: print.image | relative_url }}" alt="{{ print.alt }}" loading="lazy"></a>
+          <figcaption><h3><a href="{{ print.source }}">{{ print.title }}</a></h3><p>{{ print.caption }}</p></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
   </div>
-</section>
-<section id="gallery" class="wrap section" aria-labelledby="gallery-title">
-  <h2 id="gallery-title">The print gallery</h2>
-  <p class="section-intro">Switzerland in early colour. These photochrom prints come from the Library of Congress collection, circa 1890–1900.</p>
-  <div class="gallery">
-    {% for print in site.data.prints %}
-    <figure class="print">
-      <a class="print-image" href="{{ print.source }}" aria-label="View {{ print.title }} at the Library of Congress"><img src="{{ '/assets/images/' | append: print.image | relative_url }}" alt="{{ print.alt }}" loading="lazy"></a>
-      <figcaption><h3><a href="{{ print.source }}">{{ print.title }} <span aria-hidden="true">↗</span></a></h3><p>{{ print.caption }}</p></figcaption>
-    </figure>
-    {% endfor %}
-  </div>
-</section>
-<section id="notes" class="notes-band" aria-labelledby="notes-title">
-  <div class="wrap notes-inner">
-    <h2 id="notes-title">Notebook</h2>
-    <div class="notes-list">{% for post in site.posts %}
-      <a class="note-link" href="{{ post.url | relative_url }}"><div><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div><span aria-hidden="true">→</span></a>
-    {% endfor %}</div>
-  </div>
-</section>
+  <aside id="about" class="col-lg-3 col-md-3 sidebar-container" aria-labelledby="about-title">
+    <hr>
+    <h2 id="about-title">About me</h2>
+    <div class="short-about">
+      <a href="{{ site.github_url }}"><img src="{{ '/assets/images/github-avatar.png' | relative_url }}" alt="Jojo Miao’s GitHub profile" width="240" height="240"></a>
+      <strong>Jojo Miao</strong>
+      <p><a href="{{ site.github_url }}">@jojomiao0911 on GitHub</a></p>
+    </div>
+  </aside>
+</div>
